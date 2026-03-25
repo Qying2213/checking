@@ -1,0 +1,13 @@
+services:
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: remote-local-service-monitor
+    restart: unless-stopped
+    env_file:
+      - ./.monitor.remote.env
+    volumes:
+      - ./runtime-remote:/app/runtime
+      - ./ssh:/app/ssh:ro
+    command: ["monitor"]
